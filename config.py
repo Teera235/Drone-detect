@@ -1,3 +1,4 @@
+import os
 
 import math
 from dataclasses import dataclass, asdict
@@ -17,10 +18,10 @@ SOFTWARE_INFO = {
 
 # LINE Messaging API Configuration
 LINE_CONFIG = {
-    "channel_secret": "eef7e611633920ea0aeca952a53e7be0",
-    "channel_access_token": "u7imZTciWkSxmouvjgW3cMYLg5yrxiGwlOxWu+hWwGmzxZPoMAxROhk8EAmOTaD+O96icERaC+Yn3+qCuv4tz7cwlAV3s9ZWEU5XTr6CxAwRKyt9Yn24hJPjmr90TZIE1HNzZpzfEwoj1yfQvf5wSgdB04t89/1O/w1cDnyilFU=",
+    "channel_secret": os.environ.get("LINE_CHANNEL_SECRET", ""),
+    "channel_access_token": os.environ.get("LINE_CHANNEL_ACCESS_TOKEN", ""),
     "notification_enabled": True,  # เปิด/ปิดการแจ้งเตือน
-    "user_id": "Ue88385473bf80d2e0639b89e4f821a70"  # จะถูกอัพเดทเมื่อมีการแชทกับบอทครั้งแรก
+    "user_id": os.environ.get("LINE_USER_ID", "")  # จะถูกอัพเดทเมื่อมีการแชทกับบอทครั้งแรก
 }
 
 # ==================== Configuration ====================
